@@ -6,7 +6,7 @@ Official plugin catalogue for [Anvil-LLM](https://github.com/Benny254565). Each 
 
 | Path | What it is |
 |---|---|
-| `<plugin_id>.zip` | A plugin package. The top level of the zip is the plugin folder, e.g. `ollama_api/plugin.json`. |
+| `<plugin_id>_<tier>.zip` | A plugin package (`<tier>` is `free` or `pro`, e.g. `ollama_api_free.zip`). The top level of the zip is the plugin folder, e.g. `ollama_api/plugin.json`. |
 | `index.json` | The catalogue: one entry per plugin with its details, download URL, `sha256` and size. |
 | `scripts/build_index.py` | Rebuilds `index.json` from the zips (Python 3.10+, standard library only). |
 | `.github/workflows/build-index.yml` | GitHub Action that rebuilds `index.json` automatically when a zip changes. |
@@ -41,8 +41,8 @@ The catalogue address is a setting in Anvil, with this repo as the default, so y
       "requires": [],
       "settings_count": 6,
       "has_ui": true,
-      "file": "ollama_api.zip",
-      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/ollama_api.zip",
+      "file": "ollama_api_free.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/ollama_api_free.zip",
       "sha256": "<sha256 of the zip>",
       "size_bytes": 15296
     }
@@ -56,7 +56,7 @@ The catalogue address is a setting in Anvil, with this repo as the default, so y
 
 1. **Package it.** Zip the plugin folder so the top level of the zip is that folder:
    ```
-   ollama_api.zip
+   ollama_api_free.zip
    └── ollama_api/
        ├── plugin.json
        ├── backend.py
@@ -65,16 +65,16 @@ The catalogue address is a setting in Anvil, with this repo as the default, so y
        └── tests/
    ```
    Not `data/plugins/ollama_api/...`, and not loose files at the top.
-2. **Name the zip `<id>.zip`**, where `<id>` is the `id` in `plugin.json` and the folder name.
+2. **Name the zip `<id>_<tier>.zip`**, e.g. `ollama_api_free.zip` or `image_diffusion_pro.zip`. `<id>` and `<tier>` (`free` or `pro`) come from `plugin.json`. The folder inside the zip stays `<id>/`.
 3. **Bump `version`** in `plugin.json` (semver `MAJOR.MINOR.PATCH`) on every change, so Anvil knows an update is available.
 4. **Leave out junk:** `__pycache__/`, `.pytest_cache/`, spec files and secrets.
-5. **Commit the zip** to the repo root (replacing the old zip for updates) and push to `main`.
+5. **Commit the zip** to the repo root (replacing the old zip for updates) and push to `main`. If a plugin changes tier, rename the zip to match (e.g. `git mv foo_free.zip foo_pro.zip`).
 6. **Update `index.json`.** The GitHub Action rebuilds it and commits it as `github-actions[bot]`. You can also do it yourself before pushing:
    ```
    python scripts/build_index.py          # write index.json
    python scripts/build_index.py --check  # exit 1 if index.json is out of date
    ```
 
-The build script checks every zip and fails with a clear message if the zip layout, file name, or `plugin.json` is wrong (missing required fields, `id` not matching the folder or zip name, bad semver, tier not `free`/`pro`).
+The build script checks every zip and fails with a clear message if the zip layout, file name, or `plugin.json` is wrong (missing required fields, `id` not matching the folder, zip name not `<id>_<tier>.zip`, bad semver, tier not `free`/`pro`, the same `id` published twice).
 
 Never commit secrets (tokens, API keys, passwords) in a plugin zip or anywhere else in this repo.

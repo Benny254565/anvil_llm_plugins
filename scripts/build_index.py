@@ -4,6 +4,10 @@
 Scans *.zip in the repo root (and in plugins/, if that folder exists), reads
 <id>/plugin.json from each zip, checks the manifest, and writes index.json.
 
+Zip naming: each zip must be named <id>_<tier>.zip (e.g. ollama_api_free.zip),
+where tier is "free" or "pro" from plugin.json. The top-level folder inside
+the zip is still <id>/.
+
 Standard library only, Python 3.10+.
 
 Usage:
@@ -138,8 +142,6 @@ def validate(zip_path: Path, folder: str, manifest: dict, names: set[str]) -> di
             errors.append(f'"id" "{plugin_id}" must be 3-32 chars of a-z, 0-9, _')
         if plugin_id != folder:
             errors.append(f'"id" "{plugin_id}" does not match the top-level folder "{folder}/"')
-        if plugin_id != stem:
-            errors.append(f'"id" "{plugin_id}" does not match the zip file name "{zip_path.name}" (rename it to {plugin_id}.zip)')
 
     name = _require_str(manifest, "name", errors)
     description = _require_str(manifest, "description", errors)
@@ -151,6 +153,12 @@ def validate(zip_path: Path, folder: str, manifest: dict, names: set[str]) -> di
     tier = _require_str(manifest, "tier", errors)
     if tier is not None and tier not in ("free", "pro"):
         errors.append(f'"tier" "{tier}" must be "free" or "pro"')
+
+    # Zip file name must be <id>_<tier>.zip; the folder inside stays <id>/.
+    if plugin_id is not None and tier in ("free", "pro"):
+        expected = f"{plugin_id}_{tier}"
+        if stem != expected:
+            errors.append(f'expected name {expected}.zip (id={plugin_id}, tier={tier}), found "{zip_path.name}"')
 
     anvil_min = _require_str(manifest, "anvil_min", errors)
     if anvil_min is not None and not ANVIL_VERSION_RE.match(anvil_min):
