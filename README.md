@@ -9,11 +9,10 @@ Official plugin catalogue for [Anvil-LLM](https://github.com/Benny254565). Each 
 | `<plugin_id>_<tier>.zip` | A plugin package (`<tier>` is `free` or `pro`, e.g. `ollama_api_free.zip`). The top level of the zip is the plugin folder, e.g. `ollama_api/plugin.json`. |
 | `index.json` | The catalogue: one entry per plugin with its details, download URL, `sha256` and size. |
 | `scripts/build_index.py` | Rebuilds `index.json` from the zips (checks every zip and its signature). |
-| `scripts/sign_plugin.py` | Signs a plugin zip with the Anvil licence key (run on Ben's PC). |
 | `scripts/verify_plugin.py` | Checks a zip or an installed plugin folder against its signature. |
-| `scripts/plugin_sig.py` | The shared signing/verifying code (Anvil's loader uses a copy of it). |
+| `scripts/plugin_sig.py` | The shared signature-checking code (Anvil's loader uses a copy of it). |
 | `scripts/requirements.txt` | Python packages for the scripts (`cryptography`). |
-| `tests/test_signing.py` | Tests for signing (throwaway keys only). |
+| `tests/test_signatures.py` | Tests for signature verification and the `index.json` signature rules (throwaway keys only). |
 | `.github/workflows/build-index.yml` | GitHub Action that rebuilds `index.json` automatically when a zip changes. |
 
 ## How Anvil uses `index.json`
@@ -84,33 +83,24 @@ The catalogue address is a setting in Anvil, with this repo as the default, so y
 
 The build script checks every zip and fails with a clear message if the zip layout, file name, or `plugin.json` is wrong (missing required fields, `id` not matching the folder, zip name not `<id>_<tier>.zip`, bad semver, tier not `free`/`pro`, the same `id` published twice).
 
-## Signing a plugin
+## Signatures
 
-Plugins are signed so nobody can change `tier` (or any code) in `plugin.json` after release. The signature covers **every file** in the plugin folder, so changing anything, including `plugin.json`, breaks it. Anvil verifies `plugin.sig` when a plugin is installed and again every time it starts.
+Plugins carry a signature (`plugin.sig`) so nobody can change `tier` (or any code) in `plugin.json` after release. The signature covers **every file** in the plugin folder, so changing anything, including `plugin.json`, breaks it. Anvil verifies `plugin.sig` when a plugin is installed and again every time it starts.
 
 - **Pro** zips **must** be validly signed. `build_index.py` fails without a valid signature.
 - **Free** zips may be unsigned (`"signed": false`), but if a `plugin.sig` is present it must be valid.
-- Any change to a signed zip needs signing again. Never edit `plugin.sig` by hand.
-- Sign on your own PC with the Anvil licence **private** key (`anvil_licence_private.pem`, PKCS8 PEM, no password). The key must never be put in this repo, on a shared or AI-controlled machine, or in chat. Only the public key is used to verify.
+- Never edit `plugin.sig` by hand.
 
-**Windows steps** (PowerShell or Command Prompt):
+### Checking a signature
 
 ```
-pip install cryptography
-cd path\to\anvil_llm_plugins
-git pull
-python scripts\sign_plugin.py ollama_api_free.zip --key "X:\Anvil-LLM\Licensing\keys\anvil_licence_private.pem"
-python scripts\verify_plugin.py ollama_api_free.zip
-python scripts\build_index.py
-git add ollama_api_free.zip index.json
-git commit -m "Sign ollama_api_free.zip"
-git push
+pip install -r scripts/requirements.txt
+python scripts/verify_plugin.py ollama_api_free.zip            # a plugin zip
+python scripts/verify_plugin.py path/to/data/plugins/ollama_api  # an installed plugin folder
 ```
 
-`X:\Anvil-LLM\Licensing\keys\...` is a placeholder: use wherever your NAS share is mapped (a UNC path such as `"\\NAS\General\Anvil-LLM\Licensing\keys\anvil_licence_private.pem"` also works). If you leave out `--key`, the script asks for the path. The script prints only a summary (id, version, tier, files signed, new sha256), never key material. If the key isn't one Anvil trusts it warns loudly; add `--strict` to refuse instead.
-
-Linux/macOS is the same with `/` paths: `python scripts/sign_plugin.py ollama_api_free.zip --key /path/to/anvil_licence_private.pem`.
+Exit code 0 = PASS, 1 = FAIL (the reasons are listed), 2 = could not read the input.
 
 Run the tests with `pip install pytest cryptography` then `python -m pytest tests`.
 
-Never commit secrets (tokens, API keys, passwords, private keys) in a plugin zip or anywhere else in this repo.
+Never commit secrets (tokens, API keys, passwords) in a plugin zip or anywhere else in this repo.

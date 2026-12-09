@@ -142,7 +142,7 @@ def validate(zip_path: Path, folder: str, manifest: dict, names: set[str]) -> di
     errors: list[str] = []
     try:
         rel = zip_path.resolve().relative_to(REPO_ROOT).as_posix()
-    except ValueError:  # zip outside the repo (e.g. signing a copy)
+    except ValueError:  # zip outside the repo (e.g. checking a copy)
         rel = zip_path.name
     stem = zip_path.stem
 
@@ -239,16 +239,10 @@ def check_signature(zip_path: Path, entry: dict) -> tuple[bool, str | None]:
     result = plugin_sig.verify_zip(zip_path, entry["id"])
     if not result.has_sig:
         if entry["tier"] == "pro":
-            raise PluginError(
-                "pro plugins must be signed (no plugin.sig found). "
-                f"Run: python scripts/sign_plugin.py {zip_path.name} --key PATH_TO_KEY"
-            )
+            raise PluginError(f"{zip_path.name}: pro plugins must be signed (no plugin.sig found).")
         return False, None
     if not result.ok:
-        raise PluginError(
-            "plugin.sig is invalid: " + "; ".join(result.reasons)
-            + f". Re-sign with: python scripts/sign_plugin.py {zip_path.name} --key PATH_TO_KEY"
-        )
+        raise PluginError(f"{zip_path.name}: plugin.sig is invalid: " + "; ".join(result.reasons))
     return True, result.signer_short
 
 

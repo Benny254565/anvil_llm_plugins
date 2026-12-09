@@ -1,4 +1,4 @@
-"""Anvil-LLM plugin signatures: build, sign and verify.
+"""Anvil-LLM plugin signatures: signature format and verification.
 
 This module is self-contained on purpose so Anvil's plugin loader can copy it.
 Dependencies: ``cryptography`` (Ed25519); everything else is standard library.
@@ -98,7 +98,7 @@ def public_key_hex(public_key) -> str:
 
 
 def make_sig_doc(manifest: Mapping, private_key) -> dict:
-    """Sign a manifest with an Ed25519 private key object and return the plugin.sig document."""
+    """Build the plugin.sig document for a manifest (Ed25519 key object supplied by the caller)."""
     signature = private_key.sign(canonical_bytes(manifest))
     doc = dict(manifest)
     doc["public_key"] = public_key_hex(private_key.public_key())
@@ -269,7 +269,7 @@ def verify_signature(
         if rel not in files:
             reasons.append(f"signed file is missing: {rel}")
         elif files[rel] != digest:
-            reasons.append(f"file was modified after signing: {rel}")
+            reasons.append(f"file was changed after the signature was made: {rel}")
     for rel in sorted(set(files) - set(signed_files)):
         reasons.append(f"extra file not covered by the signature: {rel}")
 

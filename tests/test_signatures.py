@@ -1,13 +1,14 @@
-"""Tests for plugin signing. All keys are throwaway keys generated in a temp dir at run time."""
+"""Tests for plugin signature verification and the index.json signature rules.
+
+All keys are throwaway keys generated in memory at run time. Signed test zips are
+built inline with the plugin_sig helpers."""
 
 import json
-import subprocess
-import sys
 import zipfile
+import sys
 from pathlib import Path
 
 import pytest
-from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
@@ -15,7 +16,6 @@ sys.path.insert(0, str(SCRIPTS))
 
 import build_index  # noqa: E402
 import plugin_sig  # noqa: E402
-import sign_plugin  # noqa: E402
 import verify_plugin  # noqa: E402
 
 
@@ -65,14 +65,34 @@ def trusted(monkeypatch, key):
     return hexkey
 
 
+def sign_zip(zip_path: Path, key) -> int:
+    """Add (or replace) <id>/plugin.sig in a test zip, signed with the given throwaway key.
+    Returns the number of files covered by the signature."""
+    plugin_id = zip_path.stem.rsplit("_", 1)[0]
+    collected = plugin_sig.collect_zip(zip_path, plugin_id)
+    assert not collected.problems, collected.problems
+    with zipfile.ZipFile(zip_path) as zf:
+        manifest = json.loads(zf.read(f"{plugin_id}/plugin.json"))
+    sig_manifest = plugin_sig.build_manifest(manifest["id"], manifest["version"], manifest["tier"], collected.files)
+    sig_bytes = plugin_sig.dump_sig_doc(plugin_sig.make_sig_doc(sig_manifest, key))
+    tmp = zip_path.with_suffix(".sigtmp")
+    with zipfile.ZipFile(zip_path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for info in zin.infolist():
+            if info.filename.replace("\\", "/") == f"{plugin_id}/{plugin_sig.SIG_NAME}":
+                continue
+            zout.writestr(info, zin.read(info))
+        zout.writestr(f"{plugin_id}/{plugin_sig.SIG_NAME}", sig_bytes)
+    tmp.replace(zip_path)
+    return len(collected.files)
+
+
 def verify(zip_path, plugin_id="demo_plugin"):
     return plugin_sig.verify_zip(zip_path, plugin_id)
 
 
 def test_sign_and_verify_ok(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    summary = sign_plugin.sign_zip(z, key)
-    assert summary["files_signed"] == 3 and summary["trusted"] is True
+    assert sign_zip(z, key) == 3
     r = verify(z)
     assert r.ok, r.reasons
     assert r.signer == trusted
@@ -82,7 +102,7 @@ def test_sign_and_verify_ok(tmp_path, key, trusted):
 
 def test_edited_plugin_json_tier_fails(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_pro.zip", tier="pro")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     with zipfile.ZipFile(z) as zf:
         pj = json.loads(zf.read("demo_plugin/plugin.json"))
     pj["tier"] = "free"
@@ -95,15 +115,15 @@ def test_edited_plugin_json_tier_fails(tmp_path, key, trusted):
 
 def test_edited_code_fails(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     edit_zip(z, "demo_plugin/backend.py", b"import os\n")
     r = verify(z)
-    assert not r.ok and any("modified after signing: backend.py" in x for x in r.reasons)
+    assert not r.ok and any("backend.py" in x and "changed after the signature was made" in x for x in r.reasons)
 
 
 def test_extra_file_fails(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     edit_zip(z, "demo_plugin/evil.py", b"print('x')\n")
     r = verify(z)
     assert not r.ok and any("extra file" in x and "evil.py" in x for x in r.reasons)
@@ -111,7 +131,7 @@ def test_extra_file_fails(tmp_path, key, trusted):
 
 def test_removed_file_fails(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     edit_zip(z, "demo_plugin/ui/panel.js", None)
     r = verify(z)
     assert not r.ok and any("missing" in x for x in r.reasons)
@@ -119,7 +139,7 @@ def test_removed_file_fails(tmp_path, key, trusted):
 
 def test_pycache_ignored_when_verifying(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     edit_zip(z, "demo_plugin/__pycache__/x.cpython-313.pyc", b"\x01")
     assert verify(z).ok
 
@@ -128,24 +148,14 @@ def test_untrusted_key_fails(tmp_path, key, monkeypatch):
     other = Ed25519PrivateKey.generate()
     monkeypatch.setattr(plugin_sig, "TRUSTED_PUBLIC_KEYS_HEX", (plugin_sig.public_key_hex(other.public_key()),))
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    summary = sign_plugin.sign_zip(z, key)  # allowed, with a warning
-    assert summary["trusted"] is False
+    sign_zip(z, key)
     r = verify(z)
     assert not r.ok and any("not trusted" in x for x in r.reasons)
 
 
-def test_strict_refuses_untrusted_key(tmp_path, key, monkeypatch):
-    monkeypatch.setattr(plugin_sig, "TRUSTED_PUBLIC_KEYS_HEX", ())
-    z = make_zip(tmp_path / "demo_plugin_free.zip")
-    before = z.read_bytes()
-    with pytest.raises(SystemExit):
-        sign_plugin.sign_zip(z, key, strict=True)
-    assert z.read_bytes() == before
-
-
 def test_tampered_signature_fails(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     with zipfile.ZipFile(z) as zf:
         doc = json.loads(zf.read("demo_plugin/plugin.sig"))
     doc["files"]["backend.py"] = "0" * 64
@@ -156,32 +166,18 @@ def test_tampered_signature_fails(tmp_path, key, trusted):
 
 def test_resign_replaces_sig(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     edit_zip(z, "demo_plugin/backend.py", b"# changed\n")
     assert not verify(z).ok
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     assert verify(z).ok
     with zipfile.ZipFile(z) as zf:
         assert zf.namelist().count("demo_plugin/plugin.sig") == 1
 
 
-def test_junk_in_zip_refused(tmp_path, key, trusted):
-    z = make_zip(tmp_path / "demo_plugin_free.zip", junk=True)
-    with pytest.raises(SystemExit) as e:
-        sign_plugin.sign_zip(z, key)
-    assert "__pycache__" in str(e.value) and "Rebuild" in str(e.value)
-
-
-def test_invalid_zip_name_refused_by_signer(tmp_path, key, trusted):
-    z = make_zip(tmp_path / "demo_plugin.zip")
-    with pytest.raises(SystemExit) as e:
-        sign_plugin.sign_zip(z, key)
-    assert "expected name demo_plugin_free.zip" in str(e.value)
-
-
 def test_verify_folder(tmp_path, key, trusted):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     dest = tmp_path / "data" / "plugins"
     dest.mkdir(parents=True)
     with zipfile.ZipFile(z) as zf:
@@ -197,7 +193,7 @@ def test_verify_folder(tmp_path, key, trusted):
 
 def test_verify_cli_pass_and_fail(tmp_path, key, trusted, capsys):
     z = make_zip(tmp_path / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     assert verify_plugin.main([str(z)]) == 0
     assert "PASS" in capsys.readouterr().out
     edit_zip(z, "demo_plugin/backend.py", b"x")
@@ -228,7 +224,7 @@ def test_free_unsigned_allowed(repo, trusted):
 
 def test_pro_signed_accepted_and_listed(repo, key, trusted):
     z = make_zip(repo / "demo_plugin_pro.zip", tier="pro")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     (entry,) = build_index.collect_plugins()
     assert entry["signed"] is True and entry["signer"] == trusted[:16]
     assert entry["tier"] == "pro"
@@ -236,7 +232,7 @@ def test_pro_signed_accepted_and_listed(repo, key, trusted):
 
 def test_free_with_invalid_sig_rejected(repo, key, trusted):
     z = make_zip(repo / "demo_plugin_free.zip")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     edit_zip(z, "demo_plugin/backend.py", b"tampered")
     with pytest.raises(build_index.PluginError) as e:
         build_index.collect_plugins()
@@ -246,7 +242,7 @@ def test_free_with_invalid_sig_rejected(repo, key, trusted):
 def test_tier_flip_on_signed_pro_rejected(repo, key, trusted):
     """Someone flips tier pro->free and renames the zip: the signature no longer matches."""
     z = make_zip(repo / "demo_plugin_pro.zip", tier="pro")
-    sign_plugin.sign_zip(z, key)
+    sign_zip(z, key)
     with zipfile.ZipFile(z) as zf:
         pj = json.loads(zf.read("demo_plugin/plugin.json"))
     pj["tier"] = "free"
@@ -254,36 +250,3 @@ def test_tier_flip_on_signed_pro_rejected(repo, key, trusted):
     z.rename(repo / "demo_plugin_free.zip")
     with pytest.raises(build_index.PluginError):
         build_index.collect_plugins()
-
-
-# ---- CLI end to end, key from a temp PEM file -------------------------------
-def test_cli_signs_with_key_file_and_never_prints_key(tmp_path, key, trusted):
-    pem = key.private_bytes(
-        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
-    )
-    key_path = tmp_path / "throwaway_key.pem"
-    key_path.write_bytes(pem)
-    z = make_zip(tmp_path / "demo_plugin_free.zip")
-    proc = subprocess.run(
-        [sys.executable, str(SCRIPTS / "sign_plugin.py"), str(z), "--key", str(key_path)],
-        capture_output=True, text=True, stdin=subprocess.DEVNULL,
-    )
-    out = proc.stdout + proc.stderr
-    assert proc.returncode == 0, out
-    assert "PRIVATE KEY" not in out
-    body = b"".join(pem.splitlines()[1:-1]).decode()
-    assert body not in out.replace("\n", "")
-    assert "files signed:  3" in out
-    # trusted list in the subprocess is the real one, so the throwaway key is untrusted there
-    assert "isn't trusted by Anvil" in out
-
-
-def test_cli_wrong_key_type_and_garbage(tmp_path):
-    bad = tmp_path / "bad.pem"
-    bad.write_text("not a key")
-    z = make_zip(tmp_path / "demo_plugin_free.zip")
-    proc = subprocess.run(
-        [sys.executable, str(SCRIPTS / "sign_plugin.py"), str(z), "--key", str(bad)],
-        capture_output=True, text=True, stdin=subprocess.DEVNULL,
-    )
-    assert proc.returncode == 2 and "could not parse" in proc.stderr
