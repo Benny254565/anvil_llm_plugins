@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-09T19:01:52Z",
+  "generated": "2026-12-09T19:35:53Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -22,10 +22,10 @@
       "has_ui": true,
       "file": "ollama_api_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/ollama_api_free.zip",
-      "sha256": "1f85a9b98b45f928e995a7f92f41934812b23f3b94d25ca602f72e265d9b78e0",
-      "size_bytes": 15296,
-      "signed": false,
-      "signer": null
+      "sha256": "3575de19101f69c8f34f33c07f1007307bdbe480d25f413d93709345c770b2e0",
+      "size_bytes": 16026,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
     }
   ]
 }
