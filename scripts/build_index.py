@@ -29,6 +29,13 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import plugin_sig  # signature checks; needs the "cryptography" package
+except ImportError as _exc:  # reported clearly in main()
+    plugin_sig = None
+    _PLUGIN_SIG_ERROR = _exc
+
 REPO = "Benny254565/anvil_llm_plugins"
 BRANCH = "main"
 SCHEMA = 1
@@ -133,7 +140,10 @@ def _str_list(manifest: dict, key: str, errors: list[str], required: bool) -> li
 
 def validate(zip_path: Path, folder: str, manifest: dict, names: set[str]) -> dict:
     errors: list[str] = []
-    rel = zip_path.relative_to(REPO_ROOT).as_posix()
+    try:
+        rel = zip_path.resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:  # zip outside the repo (e.g. signing a copy)
+        rel = zip_path.name
     stem = zip_path.stem
 
     plugin_id = _require_str(manifest, "id", errors)
@@ -223,6 +233,25 @@ def validate(zip_path: Path, folder: str, manifest: dict, names: set[str]) -> di
     return entry_out
 
 
+def check_signature(zip_path: Path, entry: dict) -> tuple[bool, str | None]:
+    """Policy: pro zips must be validly signed; free zips may be unsigned, but a present
+    plugin.sig must be valid. Returns (signed, signer-first-16-hex)."""
+    result = plugin_sig.verify_zip(zip_path, entry["id"])
+    if not result.has_sig:
+        if entry["tier"] == "pro":
+            raise PluginError(
+                "pro plugins must be signed (no plugin.sig found). "
+                f"Run: python scripts/sign_plugin.py {zip_path.name} --key PATH_TO_KEY"
+            )
+        return False, None
+    if not result.ok:
+        raise PluginError(
+            "plugin.sig is invalid: " + "; ".join(result.reasons)
+            + f". Re-sign with: python scripts/sign_plugin.py {zip_path.name} --key PATH_TO_KEY"
+        )
+    return True, result.signer_short
+
+
 def collect_plugins() -> list[dict]:
     plugins: list[dict] = []
     problems: list[str] = []
@@ -232,6 +261,7 @@ def collect_plugins() -> list[dict]:
         try:
             folder, manifest, names = read_manifest(zip_path)
             entry = validate(zip_path, folder, manifest, names)
+            entry["signed"], entry["signer"] = check_signature(zip_path, entry)
         except PluginError as exc:
             problems.append(f"{rel}: {exc}")
             continue
@@ -286,6 +316,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build index.json for the Anvil-LLM plugin repo.")
     parser.add_argument("--check", action="store_true", help="do not write; exit 1 if index.json is out of date")
     args = parser.parse_args(argv)
+
+    if plugin_sig is None:
+        print(f"ERROR: {_PLUGIN_SIG_ERROR}. Run: pip install -r scripts/requirements.txt", file=sys.stderr)
+        return 2
 
     try:
         text, changed = build()
