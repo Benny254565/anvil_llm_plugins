@@ -1,8 +1,35 @@
 {
   "schema": 1,
-  "generated": "2026-12-10T16:11:14Z",
+  "generated": "2026-12-10T16:39:59Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
+    {
+      "id": "discord_bot",
+      "name": "Discord Bot",
+      "version": "1.1.0",
+      "description": "Let people chat with Anvil models and check Anvil status from Discord.",
+      "author": "Ben",
+      "tier": "pro",
+      "anvil_min": "1.6.0",
+      "permissions": [
+        "chat",
+        "status",
+        "servers.read",
+        "models",
+        "images",
+        "network",
+        "notify"
+      ],
+      "requires": [],
+      "settings_count": 9,
+      "has_ui": true,
+      "file": "discord_bot_pro.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/discord_bot_pro.zip",
+      "sha256": "8b11a9e9a63f7edca2d63d5bfb3a478d33b152b55bd99f20c1018a3902aa7273",
+      "size_bytes": 14426,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
     {
       "id": "ollama_api",
       "name": "Ollama-compatible API",
