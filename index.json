@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated": "2026-12-10T15:51:10Z",
+  "generated": "2026-12-10T16:11:14Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
       "id": "ollama_api",
       "name": "Ollama-compatible API",
-      "version": "1.5.0",
+      "version": "1.5.2",
       "description": "Serves an Ollama-compatible REST API on a separate port for Anvil-LLM.",
       "author": "Anvil Plugin",
       "tier": "free",
-      "anvil_min": "1.6.0",
+      "anvil_min": "1.6.1",
       "permissions": [
         "chat",
         "embeddings",
@@ -18,12 +18,12 @@
         "listen"
       ],
       "requires": [],
-      "settings_count": 5,
+      "settings_count": 6,
       "has_ui": true,
       "file": "ollama_api_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/ollama_api_free.zip",
-      "sha256": "20348fbe92cbc381d370853119b1f602b81174978375f59bef48b198235d9fd1",
-      "size_bytes": 18800,
+      "sha256": "15d4cb5d6c70ef292b0a782ba24d3d1239fa66ff83bf11cf1dff6720da4bcfae",
+      "size_bytes": 19541,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     }
