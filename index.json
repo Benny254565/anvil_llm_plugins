@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-10T19:03:30Z",
+  "generated": "2026-12-10T19:12:56Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -33,24 +33,25 @@
     {
       "id": "doc_chat",
       "name": "Document Chat",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Index chosen document folders and search them with Anvil models.",
       "author": "Ben",
       "tier": "pro",
-      "anvil_min": "1.6.0",
+      "anvil_min": "1.6.2",
       "permissions": [
         "embeddings",
         "tools",
         "chat",
-        "notify"
+        "notify",
+        "storage.read"
       ],
       "requires": [],
       "settings_count": 7,
       "has_ui": true,
       "file": "doc_chat_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/doc_chat_pro.zip",
-      "sha256": "4f9cbc547bd977ac7ff3333d31829fec3fe7ffcfd717b978ce7a84b38c435ec5",
-      "size_bytes": 23555,
+      "sha256": "3903f2f35592e8b2749c7cce883a2fb73b095d1465598ad6415d0b4c968cd35b",
+      "size_bytes": 22332,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
