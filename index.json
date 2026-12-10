@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated": "2026-12-10T16:39:59Z",
+  "generated": "2026-12-10T16:52:50Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
       "id": "discord_bot",
       "name": "Discord Bot",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Let people chat with Anvil models and check Anvil status from Discord.",
       "author": "Ben",
       "tier": "pro",
@@ -25,8 +25,8 @@
       "has_ui": true,
       "file": "discord_bot_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/discord_bot_pro.zip",
-      "sha256": "8b11a9e9a63f7edca2d63d5bfb3a478d33b152b55bd99f20c1018a3902aa7273",
-      "size_bytes": 14426,
+      "sha256": "b1de743521a60ae25ac8d37538dcb40a69cf31df2e14aa4b6dddbd58de8acd5f",
+      "size_bytes": 14536,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
