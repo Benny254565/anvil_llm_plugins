@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-10T19:12:56Z",
+  "generated": "2026-12-12T17:53:49Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -52,6 +52,30 @@
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/doc_chat_pro.zip",
       "sha256": "3903f2f35592e8b2749c7cce883a2fb73b095d1465598ad6415d0b4c968cd35b",
       "size_bytes": 22332,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
+    {
+      "id": "home_assistant",
+      "name": "Home Assistant MQTT",
+      "version": "1.2.1",
+      "description": "Connect Anvil-LLM to Home Assistant via MQTT with auto-discovery and server control.",
+      "author": "Anvil Plugin",
+      "tier": "free",
+      "anvil_min": "1.6.0",
+      "permissions": [
+        "status",
+        "servers.read",
+        "servers.control",
+        "models"
+      ],
+      "requires": [],
+      "settings_count": 9,
+      "has_ui": false,
+      "file": "home_assistant_free.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/home_assistant_free.zip",
+      "sha256": "2f2014aba49e931ad666bbd065c09cfeea1a01a4acd28f625f7e173467ed0780",
+      "size_bytes": 20341,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
