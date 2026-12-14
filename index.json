@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-14T20:54:51Z",
+  "generated": "2026-12-14T21:16:21Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -123,6 +123,28 @@
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/home_assistant_free.zip",
       "sha256": "2f2014aba49e931ad666bbd065c09cfeea1a01a4acd28f625f7e173467ed0780",
       "size_bytes": 20341,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
+    {
+      "id": "ipmi_fan_control",
+      "name": "IPMI Fan Control",
+      "version": "1.0.0",
+      "description": "Raises Dell PowerEdge fan speed over IPMI (iDRAC) based on GPU temperature.",
+      "author": "Ben",
+      "tier": "pro",
+      "anvil_min": "1.6.0",
+      "permissions": [
+        "status",
+        "subprocess"
+      ],
+      "requires": [],
+      "settings_count": 10,
+      "has_ui": true,
+      "file": "ipmi_fan_control_pro.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/ipmi_fan_control_pro.zip",
+      "sha256": "75f7d71bd6392d7f64100f5499ee9fbe16bfff9cbc9c047ee461e20a1fc5e4eb",
+      "size_bytes": 37319,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
