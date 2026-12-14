@@ -1,8 +1,31 @@
 {
   "schema": 1,
-  "generated": "2026-12-12T23:27:04Z",
+  "generated": "2026-12-14T20:54:51Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
+    {
+      "id": "anthropic_api",
+      "name": "Anthropic API",
+      "version": "1.1.0",
+      "description": "Serves an Anthropic Messages-compatible API on a separate port so Claude Code and the Anthropic SDK can use Anvil-LLM.",
+      "author": "Anvil Plugin",
+      "tier": "free",
+      "anvil_min": "1.6.2",
+      "permissions": [
+        "listen",
+        "chat",
+        "models"
+      ],
+      "requires": [],
+      "settings_count": 6,
+      "has_ui": true,
+      "file": "anthropic_api_free.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/anthropic_api_free.zip",
+      "sha256": "158d33f54e7c0822f541293c9e782b144797e45e5d089bddb4d0414980d38474",
+      "size_bytes": 15480,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
     {
       "id": "chatterbox_tts",
       "name": "Chatterbox Voice",
