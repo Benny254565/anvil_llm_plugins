@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-14T21:16:21Z",
+  "generated": "2026-12-15T16:15:34Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -143,8 +143,8 @@
       "has_ui": true,
       "file": "ipmi_fan_control_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/ipmi_fan_control_pro.zip",
-      "sha256": "75f7d71bd6392d7f64100f5499ee9fbe16bfff9cbc9c047ee461e20a1fc5e4eb",
-      "size_bytes": 37319,
+      "sha256": "ceaedae61aad4063c7637ab49cd36a81d4ea8daaa48c080b9c5bcd5d3869f871",
+      "size_bytes": 37872,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
