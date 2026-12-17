@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-17T15:11:25Z",
+  "generated": "2026-12-17T19:50:03Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -53,8 +53,8 @@
     {
       "id": "comfyui_video",
       "name": "ComfyUI Video (Wan 2.2)",
-      "version": "1.0.0",
-      "description": "Generate Wan 2.2 videos by driving a ComfyUI server over its HTTP API.",
+      "version": "1.1.0",
+      "description": "Generate Wan 2.2 videos on a ComfyUI server: presets (incl. TikTok), image-to-video, smooth 32 fps and long videos from chained clips.",
       "author": "Ben",
       "tier": "free",
       "anvil_min": "1.6.2",
@@ -64,12 +64,12 @@
         "notify"
       ],
       "requires": [],
-      "settings_count": 13,
+      "settings_count": 16,
       "has_ui": true,
       "file": "comfyui_video_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/comfyui_video_free.zip",
-      "sha256": "448876fd8545b3f2d644022696dcb29ab4ce7be32d9cf8052b09f9282f8d97a6",
-      "size_bytes": 25520,
+      "sha256": "49d07bc340336235b18e6b7da6cd37bd059a894fdbd936b9b96aa6422fc83dfe",
+      "size_bytes": 45020,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
@@ -194,6 +194,28 @@
       "size_bytes": 19541,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
+    },
+    {
+      "id": "server_fan_control",
+      "name": "Server Fan Control (multi-vendor)",
+      "version": "1.1.0",
+      "description": "GPU-aware fan control over IPMI: Supermicro X9-X12 and Dell iDRAC 7/8 (control), custom raw commands, and monitoring for Lenovo, HPE/HP and generic IPMI BMCs.",
+      "author": "Ben",
+      "tier": "free",
+      "anvil_min": "1.6.0",
+      "permissions": [
+        "status",
+        "subprocess"
+      ],
+      "requires": [],
+      "settings_count": 30,
+      "has_ui": true,
+      "file": "server_fan_control_free.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/server_fan_control_free.zip",
+      "sha256": "278733006f44f47c3ef267128051a9a954e67b223f41a5ef0a3004b9f8ea54df",
+      "size_bytes": 56711,
+      "signed": false,
+      "signer": null
     },
     {
       "id": "web_search",
