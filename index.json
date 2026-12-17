@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-17T15:10:28Z",
+  "generated": "2026-12-17T15:10:41Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -47,6 +47,29 @@
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/chatterbox_tts_pro.zip",
       "sha256": "ebfd6af15111b4dde1514dd1106832e46b094e31eba251cec207b41a326752bd",
       "size_bytes": 29290,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
+    {
+      "id": "comfyui_video",
+      "name": "ComfyUI Video (Wan 2.2)",
+      "version": "1.0.0",
+      "description": "Generate Wan 2.2 videos by driving a ComfyUI server over its HTTP API.",
+      "author": "Ben",
+      "tier": "free",
+      "anvil_min": "1.6.2",
+      "permissions": [
+        "tools",
+        "network",
+        "notify"
+      ],
+      "requires": [],
+      "settings_count": 13,
+      "has_ui": true,
+      "file": "comfyui_video_free.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/comfyui_video_free.zip",
+      "sha256": "448876fd8545b3f2d644022696dcb29ab4ce7be32d9cf8052b09f9282f8d97a6",
+      "size_bytes": 25520,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
@@ -171,6 +194,28 @@
       "size_bytes": 19541,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
+    },
+    {
+      "id": "server_fan_control",
+      "name": "Server Fan Control (multi-vendor)",
+      "version": "1.0.0",
+      "description": "GPU-aware fan control over IPMI: Supermicro X9-X12 and Dell iDRAC 7/8 (control); Lenovo ThinkSystem, HP iLO and generic IPMI (monitoring).",
+      "author": "Ben",
+      "tier": "free",
+      "anvil_min": "1.6.0",
+      "permissions": [
+        "status",
+        "subprocess"
+      ],
+      "requires": [],
+      "settings_count": 25,
+      "has_ui": true,
+      "file": "server_fan_control_free.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/server_fan_control_free.zip",
+      "sha256": "00a73016ceaa208a3ae217523cc67b918d59b4e015b60842a4756d9752908123",
+      "size_bytes": 43086,
+      "signed": false,
+      "signer": null
     },
     {
       "id": "web_search",
