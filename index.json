@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-17T20:15:08Z",
+  "generated": "2026-12-17T20:32:21Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -53,7 +53,7 @@
     {
       "id": "comfyui_video",
       "name": "ComfyUI Video (Wan 2.2)",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Generate Wan 2.2 videos on a ComfyUI server: presets (incl. TikTok), image-to-video, smooth 32 fps and long videos from chained clips.",
       "author": "Ben",
       "tier": "free",
@@ -69,8 +69,8 @@
       "has_ui": true,
       "file": "comfyui_video_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/comfyui_video_free.zip",
-      "sha256": "22707caad3b22c15038c9ac62bc4fb5f9893b048b717aba82f5b3f9e18dae245",
-      "size_bytes": 51028,
+      "sha256": "637d722a0ca0f718ca76fbb4db3bacb75cb74a01839533d803d5f367043f7b94",
+      "size_bytes": 51875,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
@@ -199,7 +199,7 @@
     {
       "id": "programmatic_tools",
       "name": "Programmatic Tool Calling",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Lets the model write one Python script that calls Anvil tools as functions in a sandbox, so only the final output returns to the context.",
       "author": "Ben",
       "tier": "pro",
@@ -214,8 +214,8 @@
       "has_ui": true,
       "file": "programmatic_tools_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/programmatic_tools_pro.zip",
-      "sha256": "652f96b3dfa0684fb4039d82a3fbddcff8a60dd7252235fc42f9ad86a2e0af42",
-      "size_bytes": 41566,
+      "sha256": "ffc09dfb706858f62834d47313dbd311cf2ec25f5917ee84518248f6da07fa25",
+      "size_bytes": 42024,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
