@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-17T20:14:43Z",
+  "generated": "2026-12-17T20:15:08Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -218,28 +218,6 @@
       "size_bytes": 41566,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
-    },
-    {
-      "id": "server_fan_control",
-      "name": "Server Fan Control (multi-vendor)",
-      "version": "1.1.0",
-      "description": "GPU-aware fan control over IPMI: Supermicro X9-X12 and Dell iDRAC 7/8 (control), custom raw commands, and monitoring for Lenovo, HPE/HP and generic IPMI BMCs.",
-      "author": "Ben",
-      "tier": "free",
-      "anvil_min": "1.6.0",
-      "permissions": [
-        "status",
-        "subprocess"
-      ],
-      "requires": [],
-      "settings_count": 30,
-      "has_ui": true,
-      "file": "server_fan_control_free.zip",
-      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/server_fan_control_free.zip",
-      "sha256": "278733006f44f47c3ef267128051a9a954e67b223f41a5ef0a3004b9f8ea54df",
-      "size_bytes": 56711,
-      "signed": false,
-      "signer": null
     },
     {
       "id": "web_search",
