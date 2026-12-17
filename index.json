@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-17T20:32:21Z",
+  "generated": "2026-12-17T20:42:20Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -53,7 +53,7 @@
     {
       "id": "comfyui_video",
       "name": "ComfyUI Video (Wan 2.2)",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "description": "Generate Wan 2.2 videos on a ComfyUI server: presets (incl. TikTok), image-to-video, smooth 32 fps and long videos from chained clips.",
       "author": "Ben",
       "tier": "free",
@@ -69,8 +69,8 @@
       "has_ui": true,
       "file": "comfyui_video_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/comfyui_video_free.zip",
-      "sha256": "637d722a0ca0f718ca76fbb4db3bacb75cb74a01839533d803d5f367043f7b94",
-      "size_bytes": 51875,
+      "sha256": "2a461b17967b6cc6de9a2cc16d1cd70608f0e6f5132f6d50cc645f1ff7abdb33",
+      "size_bytes": 53272,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
