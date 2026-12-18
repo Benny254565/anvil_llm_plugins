@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T22:50:38Z",
+  "generated": "2026-12-18T22:58:32Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -224,7 +224,7 @@
     {
       "id": "programmatic_tools",
       "name": "Programmatic Tool Calling",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "description": "Lets the model write one Python script that calls Anvil tools as functions in a sandbox, so only the final output returns to the context.",
       "author": "Ben",
       "tier": "pro",
@@ -239,8 +239,8 @@
       "has_ui": true,
       "file": "programmatic_tools_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/programmatic_tools_pro.zip",
-      "sha256": "f1871b9a8e9283bbc4e2e0f1f3fdd90edc98700fc2a3d23e9f87a8beeb75ac30",
-      "size_bytes": 45513,
+      "sha256": "d6f02602a6f3b9843c4426b1fab2af410325ec5bda59b0e6eae7ba620633ffa0",
+      "size_bytes": 45556,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
