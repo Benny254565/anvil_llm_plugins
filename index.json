@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-17T22:42:14Z",
+  "generated": "2026-12-18T15:26:32Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -71,6 +71,31 @@
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/comfyui_video_free.zip",
       "sha256": "2a461b17967b6cc6de9a2cc16d1cd70608f0e6f5132f6d50cc645f1ff7abdb33",
       "size_bytes": 53272,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
+    {
+      "id": "context_compactor",
+      "name": "Context Compactor",
+      "version": "1.0.0",
+      "description": "OpenAI-compatible proxy that summarises the middle of long conversations before they overflow the model context.",
+      "author": "Anvil Plugin",
+      "tier": "free",
+      "anvil_min": "1.6.2",
+      "permissions": [
+        "listen",
+        "chat",
+        "models",
+        "tools",
+        "notify"
+      ],
+      "requires": [],
+      "settings_count": 14,
+      "has_ui": true,
+      "file": "context_compactor_free.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/context_compactor_free.zip",
+      "sha256": "c300dead798dbd80a679ed20c12559c4ab5926ed1f005e513e7f6ea3856db156",
+      "size_bytes": 37997,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
