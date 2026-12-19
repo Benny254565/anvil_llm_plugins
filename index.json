@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T02:01:54Z",
+  "generated": "2026-12-19T08:24:59Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -218,6 +218,30 @@
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/ollama_api_free.zip",
       "sha256": "15d4cb5d6c70ef292b0a782ba24d3d1239fa66ff83bf11cf1dff6720da4bcfae",
       "size_bytes": 19541,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
+    {
+      "id": "persistent_memory",
+      "name": "Persistent Memory",
+      "version": "1.0.0",
+      "description": "Persistent cross-conversation memory for every chat: semantic recall via the Anvil embedding server, auto-learned facts, and a SQLite store in plugin data.",
+      "author": "Ben",
+      "tier": "free",
+      "anvil_min": "1.8.0",
+      "permissions": [
+        "embeddings",
+        "chat",
+        "tools",
+        "notify"
+      ],
+      "requires": [],
+      "settings_count": 10,
+      "has_ui": true,
+      "file": "persistent_memory_free.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/persistent_memory_free.zip",
+      "sha256": "58f1a68e9a3a59d8b6ade64eff14073d592ed359bd7ddedd435ee637210a49c3",
+      "size_bytes": 25125,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
