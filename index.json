@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T22:58:33Z",
+  "generated": "2026-12-20T02:29:03Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -29,7 +29,7 @@
     {
       "id": "chatterbox_tts",
       "name": "Chatterbox Voice",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Zero-shot voice cloning TTS (Chatterbox) with a voice library and an OpenAI-compatible /v1/audio/speech endpoint.",
       "author": "Ben Stringer",
       "tier": "pro",
@@ -41,12 +41,12 @@
         "notify"
       ],
       "requires": [],
-      "settings_count": 11,
+      "settings_count": 13,
       "has_ui": true,
       "file": "chatterbox_tts_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/chatterbox_tts_pro.zip",
-      "sha256": "ebfd6af15111b4dde1514dd1106832e46b094e31eba251cec207b41a326752bd",
-      "size_bytes": 29290,
+      "sha256": "07cd1dff5d4664f60dd1bcb3e71669fd3660ca50081d6e80f309efc6e1a1af95",
+      "size_bytes": 31025,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
@@ -224,7 +224,7 @@
     {
       "id": "persistent_memory",
       "name": "Persistent Memory",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Persistent cross-conversation memory for every chat: semantic recall via the Anvil embedding server, auto-learned facts, and a SQLite store in plugin data.",
       "author": "Ben",
       "tier": "free",
@@ -240,8 +240,8 @@
       "has_ui": true,
       "file": "persistent_memory_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/persistent_memory_free.zip",
-      "sha256": "5c0b9d50889476d8b4369aaaef86da26c569dacec6b71a452d56ade9b4f2e17f",
-      "size_bytes": 31701,
+      "sha256": "d96d5f95f874f89c47dae59401290130302c902f7a37e1cfc3e86561c9ec49fa",
+      "size_bytes": 35522,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
