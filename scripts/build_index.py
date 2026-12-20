@@ -13,6 +13,9 @@ Standard library only, Python 3.10+.
 Usage:
     python scripts/build_index.py          # write/refresh index.json
     python scripts/build_index.py --check  # exit 1 if index.json is out of date
+    python scripts/build_index.py --branch beta
+                                           # download_url points at the beta branch
+                                           # (default: main)
 
 The "generated" timestamp is only bumped when the plugin data changes, so
 repeated runs (for example in GitHub Actions) do not create empty commits.
@@ -37,9 +40,14 @@ except ImportError as _exc:  # reported clearly in main()
     _PLUGIN_SIG_ERROR = _exc
 
 REPO = "Benny254565/anvil_llm_plugins"
-BRANCH = "main"
+DEFAULT_BRANCH = "main"
+BRANCH = DEFAULT_BRANCH  # branch used in download_url; changed by --branch
 SCHEMA = 1
-RAW_BASE = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}"
+BRANCH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
+
+
+def raw_base() -> str:
+    return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}"
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 INDEX_PATH = REPO_ROOT / "index.json"
@@ -225,7 +233,7 @@ def validate(zip_path: Path, folder: str, manifest: dict, names: set[str]) -> di
             "settings_count": len(settings),
             "has_ui": has_ui,
             "file": rel,
-            "download_url": f"{RAW_BASE}/{rel}",
+            "download_url": f"{raw_base()}/{rel}",
             "sha256": sha256_of(zip_path),
             "size_bytes": zip_path.stat().st_size,
         }
@@ -309,7 +317,19 @@ def build() -> tuple[str, bool]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build index.json for the Anvil-LLM plugin repo.")
     parser.add_argument("--check", action="store_true", help="do not write; exit 1 if index.json is out of date")
+    parser.add_argument(
+        "--branch",
+        default=None,
+        help="branch the download_url values point at (default: main)",
+    )
     args = parser.parse_args(argv)
+
+    global BRANCH
+    branch = args.branch or DEFAULT_BRANCH
+    if not BRANCH_RE.match(branch):
+        print(f"ERROR: invalid branch name: {branch!r}", file=sys.stderr)
+        return 2
+    BRANCH = branch
 
     if plugin_sig is None:
         print(f"ERROR: {_PLUGIN_SIG_ERROR}. Run: pip install -r scripts/requirements.txt", file=sys.stderr)

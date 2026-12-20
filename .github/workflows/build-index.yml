@@ -5,7 +5,7 @@ name: Build plugin index
 # [skip ci], so this workflow cannot trigger itself in a loop.
 on:
   push:
-    branches: [main]
+    branches: [main, beta]
     paths:
       - '**.zip'
       - 'scripts/*.py'
@@ -33,7 +33,7 @@ jobs:
         run: pip install -r scripts/requirements.txt
 
       - name: Build index.json
-        run: python scripts/build_index.py
+        run: python scripts/build_index.py --branch "$GITHUB_REF_NAME"
 
       - name: Commit index.json if changed
         run: |
@@ -41,13 +41,16 @@ jobs:
             echo "index.json is up to date; nothing to commit."
             exit 0
           fi
-          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
-            echo "Not on main (${GITHUB_REF}); showing diff only."
-            git --no-pager diff -- index.json
-            exit 0
-          fi
+          case "${GITHUB_REF}" in
+            refs/heads/main|refs/heads/beta) ;;
+            *)
+              echo "Not on main or beta (${GITHUB_REF}); showing diff only."
+              git --no-pager diff -- index.json
+              exit 0
+              ;;
+          esac
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.json
           git commit -m "Update index.json [skip ci]"
-          git push origin HEAD:main
+          git push origin "HEAD:$GITHUB_REF_NAME"
