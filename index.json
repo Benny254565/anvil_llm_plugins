@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-20T02:29:03Z",
+  "generated": "2026-12-20T03:38:20Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -29,7 +29,7 @@
     {
       "id": "chatterbox_tts",
       "name": "Chatterbox Voice",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Zero-shot voice cloning TTS (Chatterbox) with a voice library and an OpenAI-compatible /v1/audio/speech endpoint.",
       "author": "Ben Stringer",
       "tier": "pro",
@@ -45,8 +45,8 @@
       "has_ui": true,
       "file": "chatterbox_tts_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/chatterbox_tts_pro.zip",
-      "sha256": "07cd1dff5d4664f60dd1bcb3e71669fd3660ca50081d6e80f309efc6e1a1af95",
-      "size_bytes": 31025,
+      "sha256": "2e0031c8841c42735c699a6a8c0ce8f12c8cad1a71d2a471e7c878ab5a132ade",
+      "size_bytes": 31022,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
