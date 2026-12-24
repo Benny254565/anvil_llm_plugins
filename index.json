@@ -1,32 +1,8 @@
 {
   "schema": 1,
-  "generated": "2026-12-24T21:13:03Z",
+  "generated": "2026-12-24T21:21:25Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
-    {
-      "id": "persistent_memory",
-      "name": "Persistent Memory",
-      "version": "1.0.3",
-      "description": "Persistent cross-conversation memory for every chat: semantic recall via the Anvil embedding server, auto-learned facts, and a SQLite store in plugin data.",
-      "author": "Ben",
-      "tier": "free",
-      "anvil_min": "1.8.0",
-      "permissions": [
-        "embeddings",
-        "chat",
-        "tools",
-        "notify"
-      ],
-      "requires": [],
-      "settings_count": 14,
-      "has_ui": true,
-      "file": "persistent_memory_free.zip",
-      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/beta/persistent_memory_free.zip",
-      "sha256": "d96d5f95f874f89c47dae59401290130302c902f7a37e1cfc3e86561c9ec49fa",
-      "size_bytes": 35522,
-      "signed": true,
-      "signer": "ea5bd54e708c90c3"
-    },
     {
       "id": "slash_commands",
       "name": "Slash Commands",
