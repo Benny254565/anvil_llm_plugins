@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-20T10:58:59Z",
+  "generated": "2026-12-24T21:13:03Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -24,6 +24,32 @@
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/beta/persistent_memory_free.zip",
       "sha256": "d96d5f95f874f89c47dae59401290130302c902f7a37e1cfc3e86561c9ec49fa",
       "size_bytes": 35522,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
+    {
+      "id": "slash_commands",
+      "name": "Slash Commands",
+      "version": "1.0.1",
+      "description": "Type /commands in any Anvil chat box to switch presets and models, check speed and server status, run prompt templates, tool calls and webhooks.",
+      "author": "",
+      "tier": "pro",
+      "anvil_min": "1.9.0",
+      "permissions": [
+        "status",
+        "servers.read",
+        "servers.control",
+        "models",
+        "tools",
+        "network"
+      ],
+      "requires": [],
+      "settings_count": 5,
+      "has_ui": true,
+      "file": "slash_commands_pro.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/beta/slash_commands_pro.zip",
+      "sha256": "d021b3235efdc5aa0d09cc44a42efa74ba4796b53353254b7215a3aa84b827ac",
+      "size_bytes": 18714,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     }
