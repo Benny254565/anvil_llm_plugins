@@ -1,8 +1,33 @@
 {
   "schema": 1,
-  "generated": "2026-12-24T20:47:13Z",
+  "generated": "2026-12-25T20:02:05Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
+    {
+      "id": "alexa_voice",
+      "name": "Alexa Voice",
+      "version": "1.1.0",
+      "description": "Answers an Alexa skill with your local Anvil models: questions go to chat, answers are spoken back as normalised MP3 or read as text, with full Alexa request verification.",
+      "author": "",
+      "tier": "pro",
+      "anvil_min": "1.9.3",
+      "permissions": [
+        "routes.public",
+        "network",
+        "chat",
+        "speech",
+        "subprocess"
+      ],
+      "requires": [],
+      "settings_count": 17,
+      "has_ui": true,
+      "file": "alexa_voice_pro.zip",
+      "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/alexa_voice_pro.zip",
+      "sha256": "c75ee38f22e6717a8478b3db0b883e6e5de69b8eb39a657429a679636980b77d",
+      "size_bytes": 40317,
+      "signed": true,
+      "signer": "ea5bd54e708c90c3"
+    },
     {
       "id": "anthropic_api",
       "name": "Anthropic API",
