@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T17:18:21Z",
+  "generated": "2026-12-31T18:26:36Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
       "id": "alexa_voice",
       "name": "Alexa Voice",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Answers an Alexa skill with your local Anvil models: questions go to chat, answers are spoken back as normalised MP3 or read as text, with full Alexa request verification.",
       "author": "",
       "tier": "pro",
@@ -20,12 +20,12 @@
         "models"
       ],
       "requires": [],
-      "settings_count": 17,
+      "settings_count": 18,
       "has_ui": true,
       "file": "alexa_voice_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/alexa_voice_pro.zip",
-      "sha256": "f90561c966a476052b0252e6a7ebfbc670fa6d7b26d504325d2bfda82d491521",
-      "size_bytes": 40883,
+      "sha256": "14d015af176cdda560587e88cf0b9aa0fbdd8bb5e482929834b24f694386f327",
+      "size_bytes": 43331,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
