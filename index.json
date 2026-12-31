@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T14:50:53Z",
+  "generated": "2026-12-31T15:42:46Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
       "id": "openhands",
       "name": "OpenHands",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Start, watch and control jobs on a self-hosted OpenHands server from Anvil, and let other plugins hand jobs to OpenHands.",
       "author": "Ben",
       "tier": "pro",
-      "anvil_min": "1.6.0",
+      "anvil_min": "2.0.0",
       "permissions": [
         "network",
         "notify",
@@ -21,8 +21,8 @@
       "has_ui": true,
       "file": "openhands_pro.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/beta/openhands_pro.zip",
-      "sha256": "92f755adfe66a0db600424626143753f44589fc28ca0f996040a9c6202617257",
-      "size_bytes": 27198,
+      "sha256": "8b158c6160c2b303d83898d2783c080bca23e9fe74f1796db20ddb2a2517c1e7",
+      "size_bytes": 27647,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
