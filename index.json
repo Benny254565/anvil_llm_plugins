@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T23:11:13Z",
+  "generated": "2026-12-31T23:18:00Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -103,7 +103,7 @@
     {
       "id": "context_compactor",
       "name": "Context Compactor",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Summarises the middle of long conversations before they overflow the model context. Since v1.1.0 this runs automatically in-line on every chat via the before_chat hook - no proxy, port or API key needed. The optional standalone OpenAI-compatible proxy is kept for external clients.",
       "author": "Anvil Plugin",
       "tier": "free",
@@ -120,8 +120,8 @@
       "has_ui": true,
       "file": "context_compactor_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/context_compactor_free.zip",
-      "sha256": "5cbeedd6f267b348da7d88724e6fbddba4a281f9b0459f202949cfbd7a209828",
-      "size_bytes": 56507,
+      "sha256": "2d460b0816e4282c36308bb62cf5e0986276f71c3bce0f51219bade852436926",
+      "size_bytes": 56535,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
