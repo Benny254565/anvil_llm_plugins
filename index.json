@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T22:39:11Z",
+  "generated": "2026-12-31T23:11:13Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -120,8 +120,8 @@
       "has_ui": true,
       "file": "context_compactor_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/context_compactor_free.zip",
-      "sha256": "0f1ab0b7e102b09d94d1f39813a5d6afd10a363e342979af44a287394daa7b86",
-      "size_bytes": 56374,
+      "sha256": "5cbeedd6f267b348da7d88724e6fbddba4a281f9b0459f202949cfbd7a209828",
+      "size_bytes": 56507,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
@@ -297,22 +297,22 @@
     {
       "id": "web_search",
       "name": "Web Search",
-      "version": "1.0.1",
-      "description": "Search the web and read page text for Anvil models via DuckDuckGo or SearXNG.",
+      "version": "1.1.0",
+      "description": "Search the web and read page text for Anvil models via DuckDuckGo or SearXNG, and return image results from SearXNG when the user asks for images.",
       "author": "Ben",
       "tier": "free",
-      "anvil_min": "1.6.2",
+      "anvil_min": "2.0.0",
       "permissions": [
         "tools",
         "network"
       ],
       "requires": [],
-      "settings_count": 8,
+      "settings_count": 14,
       "has_ui": true,
       "file": "web_search_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/web_search_free.zip",
-      "sha256": "2f13a36ce40a89c75794345a9aa92c77e51b738438f626203017023138687333",
-      "size_bytes": 12743,
+      "sha256": "4e1e64fdcf27eaea9b73b99e67f51c7c966665c0bfe14dc03d6572864a1c636f",
+      "size_bytes": 23950,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     }
