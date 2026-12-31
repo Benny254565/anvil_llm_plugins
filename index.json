@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T23:18:00Z",
+  "generated": "2026-12-31T23:25:09Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -297,7 +297,7 @@
     {
       "id": "web_search",
       "name": "Web Search",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Search the web and read page text for Anvil models via DuckDuckGo or SearXNG, and return image results from SearXNG when the user asks for images.",
       "author": "Ben",
       "tier": "free",
@@ -311,8 +311,8 @@
       "has_ui": true,
       "file": "web_search_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/web_search_free.zip",
-      "sha256": "4e1e64fdcf27eaea9b73b99e67f51c7c966665c0bfe14dc03d6572864a1c636f",
-      "size_bytes": 23950,
+      "sha256": "2c107b2e7d87873673171162915b58af08118f6b1cdb12aab8086c69fb95c937",
+      "size_bytes": 24760,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     }
