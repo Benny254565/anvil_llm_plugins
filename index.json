@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T23:25:09Z",
+  "generated": "2027-01-01T14:45:53Z",
   "repo": "Benny254565/anvil_llm_plugins",
   "plugins": [
     {
@@ -250,11 +250,11 @@
     {
       "id": "persistent_memory",
       "name": "Persistent Memory",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "description": "Persistent cross-conversation memory for every chat: semantic recall via the Anvil embedding server, auto-learned facts, and a SQLite store in plugin data.",
       "author": "Ben",
       "tier": "free",
-      "anvil_min": "1.8.0",
+      "anvil_min": "2.0.0",
       "permissions": [
         "embeddings",
         "chat",
@@ -266,8 +266,8 @@
       "has_ui": true,
       "file": "persistent_memory_free.zip",
       "download_url": "https://raw.githubusercontent.com/Benny254565/anvil_llm_plugins/main/persistent_memory_free.zip",
-      "sha256": "d96d5f95f874f89c47dae59401290130302c902f7a37e1cfc3e86561c9ec49fa",
-      "size_bytes": 35522,
+      "sha256": "a4297b34abd9b75b0a47dbd031c9a7250590eccef904eb5d5ef91cb47fbb6eae",
+      "size_bytes": 39176,
       "signed": true,
       "signer": "ea5bd54e708c90c3"
     },
